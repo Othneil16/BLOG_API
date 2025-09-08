@@ -70,10 +70,10 @@ exports.getAPostByAuthor = async (req, res) => {
   try {
     const post = await postModel
       .findOne({
-        _id: new mongoose.Types.ObjectId(postid),
-        author: new mongoose.Types.ObjectId(userId),
+        _id: new mongoose.Types.ObjectId(String(postid)),
+        author: new mongoose.Types.ObjectId(String(userId)),
       })
-      .populate("author");
+      .populate("author", "username email");
 
     console.log(post);
     if (!post) {
@@ -94,4 +94,4 @@ exports.getAPostByAuthor = async (req, res) => {
 };
 
 // delete a post
-// update a post {content}
+// update a post {content} (should only be the author)

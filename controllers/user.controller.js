@@ -128,5 +128,5 @@ exports.getUsers = async (req, res) => {
   }
 };
 
-//update a user detail {username}
+//update a user detail {username} (should only be the user)
 // log out function
