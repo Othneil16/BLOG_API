@@ -1,6 +1,6 @@
 const { json } = require("express");
 const postModel = require("../models/post.model");
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
 //Create a post Handler
 exports.createAPost = async (req, res) => {
@@ -63,16 +63,19 @@ exports.getAPostByAuthor = async (req, res) => {
 
   if (!postid || !userId) {
     return res.status(400).json({
-      message: `Missinng fields required`,
+      message: `Missing fields required`,
     });
   }
 
-
   try {
-    // const post = await postModel.findOne({_id:new mongoose.Schema.Types.ObjectId(postid), author: userId}); 
-    const post = await postModel.findOne({_id: postid, author: userId}).populate("author"); 
+    const post = await postModel
+      .findOne({
+        _id: new mongoose.Types.ObjectId(postid),
+        author: new mongoose.Types.ObjectId(userId),
+      })
+      .populate("author");
 
-    console.log(post)
+    console.log(post);
     if (!post) {
       return res.status(404).json({
         message: `Post not found`,
