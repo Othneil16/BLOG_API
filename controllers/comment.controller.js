@@ -67,6 +67,7 @@ exports.getComment = async (req, res) => {
 };
 
 exports.updateComment = async (req, res) => {
+   
   const { text } = req.body;
   const { userId } = req.user;
   const { commentId } = req.params;
